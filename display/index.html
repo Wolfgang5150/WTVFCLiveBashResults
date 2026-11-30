@@ -10,28 +10,28 @@
 .main-row .winner:not(.pending){color:#fff}
 #version{position:fixed;top:.55vh;right:.7vw;font-family:Helvetica,Arial,sans-serif;font-size:1.275vw;font-weight:300;color:var(--muted);opacity:.5;line-height:1;pointer-events:none;z-index:5;margin:0}
 
-/* Other Games: two balanced columns of pale-gold result cards. */
+/* Other Games: two balanced columns of subtle antique-gold result cards. */
 #labels[hidden]{display:none}
 #viewport.other-mode #columns{grid-template-columns:repeat(2,minmax(0,1fr));gap:max(.5in,3vw)}
 #viewport.other-mode::before,#viewport.other-mode::after{display:none}
-.other-row{display:grid;grid-template-rows:auto auto;gap:.65vh;padding:1.55vh 1.25vw 1.7vh;background:#fff0c9;border:1px solid var(--gold);min-width:0}
+.other-row{display:grid;grid-template-rows:auto auto;gap:.65vh;padding:1.55vh 1.25vw 1.7vh;background:#292315;border:1px solid #40361f;min-width:0}
 .other-row + .other-row{margin-top:max(.5in,3vw)}
 .other-numbers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2vw;min-width:0;align-items:start}
 .other-cell{min-width:0;display:grid;grid-template-rows:1.65vw 4.55vw;gap:.25vh}
 .other-cell:last-child{text-align:right}
-.other-caption{display:block;color:#594525;font-size:1.4vw;line-height:1.1;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;min-width:0}
-.other-big{display:block;font-size:4.05vw;line-height:1.12;font-weight:700;letter-spacing:normal;color:#17120a;white-space:nowrap;font-variant-numeric:tabular-nums;min-width:0}
-.other-big.pending{font-size:2vw;color:#594525;font-weight:400;letter-spacing:-.035em}
+.other-caption{display:block;color:#cbb383;font-size:1.4vw;line-height:1.1;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;min-width:0}
+.other-big{display:block;font-size:4.05vw;line-height:1.12;font-weight:700;letter-spacing:normal;color:#fff;white-space:nowrap;font-variant-numeric:tabular-nums;min-width:0}
+.other-big.pending{font-size:2vw;color:#cbb383;font-weight:400;letter-spacing:-.035em}
 .other-detail{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:1vw;align-items:center;min-width:0;height:2.8vw}
-.other-prize{min-width:0;font-size:2.5vw;line-height:1.12;font-weight:700;color:#31230e;text-align:left;white-space:nowrap}
-.other-meta{min-width:0;display:grid;grid-template-rows:repeat(2,1.4vw);text-align:right;align-items:center;color:#594525;font-size:1.2vw;line-height:1.1;text-transform:uppercase;letter-spacing:.04em}
+.other-prize{min-width:0;font-size:2.5vw;line-height:1.12;font-weight:700;color:var(--bright);text-align:left;white-space:nowrap}
+.other-meta{min-width:0;display:grid;grid-template-rows:repeat(2,1.4vw);text-align:right;align-items:center;color:#cbb383;font-size:1.2vw;line-height:1.1;text-transform:uppercase;letter-spacing:.04em}
 .other-type,.other-drawn{display:block;min-width:0;white-space:nowrap}
 #adScreen{position:fixed;inset:0;background:#000;z-index:100;display:flex;align-items:center;justify-content:center}#adScreen[hidden]{display:none}#adImage{width:100%;height:100%;object-fit:contain;display:block}#adImage[hidden],#adFallback[hidden]{display:none}#adFallback{text-align:center;padding:5vw;color:var(--gold)}#adFallback strong{display:block;font-size:4.5vw;line-height:1.2}#adFallback span{display:block;margin-top:3vh;color:var(--muted);font-size:2.2vw}#adFallback small{position:fixed;bottom:1vh;left:2.5vw;right:2.5vw;text-align:center;font-family:Helvetica,Arial,sans-serif;font-size:1.275vw;font-weight:300;color:var(--muted);opacity:.5;line-height:1.2;pointer-events:none}
-</style></head><body><header><span id="version">v1.20</span><h1 id="eventTitle">Live Bash Results</h1><p id="message">Claim all main ticket prizes at the front window.</p><h2 id="section">Main Ticket Results</h2></header><div id="labels"></div><main id="viewport"><div id="columns"></div></main><footer><span id="status" role="status">Connecting to event results…</span></footer><div id="adScreen"><img id="adImage" alt="Advertisement" hidden><div id="adFallback"><strong>Washington Township<br>Volunteer Fire Company</strong><span>Thank you for your support.</span><small>Waiting for display data. Please contact the administrator if this screen remains visible for more than 10 minutes.</small></div></div>
+</style></head><body><header><span id="version">v1.21</span><h1 id="eventTitle">Live Bash Results</h1><p id="message">Claim all main ticket prizes at the front window.</p><h2 id="section">Main Ticket Results</h2></header><div id="labels"></div><main id="viewport"><div id="columns"></div></main><footer><span id="status" role="status">Connecting to event results…</span></footer><div id="adScreen"><img id="adImage" alt="Advertisement" hidden><div id="adFallback"><strong>Washington Township<br>Volunteer Fire Company</strong><span>Thank you for your support.</span><small>Waiting for display data. Please contact the administrator if this screen remains visible for more than 10 minutes.</small></div></div>
 <script>
 'use strict';
 const pullTabLabel=v=>String(v??'').replace(/\bstrip tickets?\b/gi,'Pull-Tabs');
-const VERSION='1.20',ENDPOINT='https://script.google.com/macros/s/AKfycbyk2Pj807Lvuggb9SwbPwO_lRnuSKh8vd5GqXphr9iN4yVujtrINJYxU8n74VHTQ-TdlA/exec';
+const VERSION='1.21',ENDPOINT='https://script.google.com/macros/s/AKfycbyk2Pj807Lvuggb9SwbPwO_lRnuSKh8vd5GqXphr9iN4yVujtrINJYxU8n74VHTQ-TdlA/exec';
 const TOP_HOLD=5000,BOTTOM_HOLD=10000,SCROLL_SPEED=22,REFRESH=10000;
 const $=id=>document.getElementById(id), make=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};
 let hasLoaded=false,current=null,mode='main',signature='',phase='top',phaseStart=0,offset=0,maxOffset=0,raf=0,failures=0,versionBusy=false;
